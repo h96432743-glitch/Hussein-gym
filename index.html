@@ -214,7 +214,7 @@ save();render()};
 document.onchange=e=>{const k=e.target.dataset.photo,file=e.target.files&&e.target.files[0];if(!k||!file)return;photos[k]={url:URL.createObjectURL(file),video:file.type.startsWith('video')};render()};
 setInterval(()=>{if(!rest)return;rest--;const t=$('#timer');if(t){t.style.setProperty('--v',rest/S.rt*100+'%');t.firstChild.textContent=rest+'s'}},1000);
 $('#app').innerHTML='<div class="sk"></div><div class="sk" style="height:220px"></div><div class="sk"></div>';
-setTimeout(()=>render(true),700);
+setTimeout(()=>render(true),150);
 </script>
 <script>
 if(!S.v2){S.v2=1;S.light=true;save()}
@@ -350,6 +350,8 @@ const LOGOS=[['دمبل H',$('#splash .logo').innerHTML],
 ['حلقة H',C(56,10)+H],
 ['درع',`<path d="M70 10l50 18v38c0 34-24 52-50 64-26-12-50-30-50-64V28z" fill="none" stroke="url(#hg)" stroke-width="9"/>`+H],
 ['طارة وزن',C(52,22)+C(28,6)+`<circle cx="70" cy="70" r="11"/>`]];
+const T=d=>`<path d="${d}" fill="none" stroke="url(#hg)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+LOGOS.push(['نجمة',P('M70 10l18 38 42 5-31 29 8 42-37-21-37 21 8-42-31-29 42-5z')],['تاج',P('M14 40l30 26 26-46 26 46 30-26-12 72H26z')],['جبل القمة',P('M8 118L52 34l18 32 16-24 46 76z')],['الهدف',C(54,9)+C(32,9)+'<circle cx="70" cy="70" r="11"/>'],['سداسي',T('M70 12l52 29v58l-52 29-52-29V41z')+H],['ماسة',P('M36 22h68l28 34-62 72L8 56z')],['أجنحة',T('M66 70C48 40 28 36 10 40c8 26 28 40 56 30M74 70c18-30 38-34 56-30-8 26-28 40-56 30M70 52v56')],['قطرة',P('M70 10c24 32 40 54 40 76a40 40 0 01-80 0c0-22 16-44 40-76z')],['ورقة',P('M20 118C20 48 60 18 122 18c0 66-34 104-92 94z')+'<path d="M24 124L90 52" stroke="#fff" stroke-width="7"/>'],['ساعة إيقاف',C(46,10)+T('M70 44v28l18 12M56 10h28')],['كأس',P('M40 16h60v34a30 30 0 01-60 0z')+T('M40 28H20c0 24 10 32 24 34M100 28h20c0 24-10 32-24 34M70 82v30M46 120h48')],['ميدالية',T('M42 12l28 48 28-48')+'<circle cx="70" cy="92" r="34"/>'],['لانهاية',T('M70 70C50 38 14 40 14 70s36 32 56 0 56-30 56 0-36 32-56 0z')],['صعود',T('M16 110l36-36 24 22 48-56M92 40h32v32')],['قمر',P('M88 14a58 58 0 1038 90A48 48 0 0188 14z')],['شمس',T('M70 10v18M70 112v18M10 70h18M112 70h18M28 28l13 13M99 99l13 13M112 28L99 41M41 99l-13 13')+'<circle cx="70" cy="70" r="26"/>']);
 function logo(){const g=$('#splash .logo'),i=S.logo||0;g.innerHTML=LOGOS[i][1];if(i)[...g.children].forEach((e,n)=>{e.classList.add('pc');const s=n%2?1:-1;e.setAttribute('style',`--x:${s*80}px;--y:${-70+n*45}px;--r:${s*180}deg;--d:${n*.12}s`)})}
 logo();
 function preview(){const s=$('#splash'),n=s.cloneNode(true);s.replaceWith(n);n.classList.remove('out');logo();setTimeout(()=>n.classList.add('out'),3300)}
@@ -358,7 +360,7 @@ const DEF=['#1d5fa8','#14896f','#22a565'];
 function paint(){const c=S.hc||DEF,s=document.body.style;c.forEach((v,i)=>s.setProperty('--h'+(i+1),v));s.setProperty('--ang',(S.ang??120)+'deg')}
 const s1=V.settings;
 V.settings=()=>s1()+`<h2>ألوان الخانة العلوية</h2><div class="r acct"><b>معاينة</b></div><div class="c"><div class="r">${(S.hc||DEF).map((v,i)=>`<input type="color" data-hc="${i}" value="${v}" aria-label="لون ${i+1}">`).join('')}</div><p class="m">اتجاه الدمج</p><input type="range" data-hc="ang" min="0" max="360" value="${S.ang??120}" aria-label="اتجاه الدمج">${btn('الألوان الأصلية','hcreset','w')}</div>
-<h2>لوجو البداية</h2><div class="c opts">${LOGOS.map((l,i)=>`<label data-a="logo:${i}"><input type="radio" name="lg" ${i==(S.logo||0)?'checked':''}><span>${l[0]}</span></label>`).join('')}</div>`;
+<h2>لوجو البداية</h2><div class="c opts">${LOGOS.map((l,i)=>`<label data-a="logo:${i}"><input type="radio" name="lg" ${i==(S.logo||0)?'checked':''}><span class="lg"><svg viewBox="0 0 140 140" width="42" height="42" fill="url(#hg)">${l[1].replace(/class="pc"|style="[^"]*"/g,'')}</svg>${l[0]}</span></label>`).join('')}</div>`;
 document.addEventListener('input',e=>{const k=e.target.dataset.hc;if(k==null)return;if(k=='ang')S.ang=+e.target.value;else{S.hc=[...(S.hc||DEF)];S.hc[k]=e.target.value}paint();save()});
 const p1=V.profile;
 V.profile=()=>{const m=S.me||{},w=S.weights.at(-1),st=S.weights[0],d=Object.values(S.log||{}),pr=m.target&&st!=m.target?Math.round(Math.max(0,Math.min(1,(st-w)/(st-m.target)))*100):0;
@@ -389,6 +391,218 @@ app.style.transform=top||end?`translateY(${Math.sign(dy)*Math.min(80,Math.abs(dy
 const back=()=>{app.style.transition='transform .5s cubic-bezier(.2,1.6,.4,1)';app.style.transform=''};
 document.addEventListener('touchend',back);document.addEventListener('touchcancel',back);
 paint();
+</script>
+<style>
+html{overscroll-behavior-y:contain}body{overscroll-behavior-y:auto}
+#app{transform:none!important}
+#cp,#qz,#log,.chips{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.chips{scroll-snap-type:x proximity}.chips button{scroll-snap-align:start}
+button,.btn,summary{touch-action:manipulation}
+@media(hover:hover){button:hover,.btn:hover,summary:hover{filter:brightness(1.12)}}
+.rp{position:fixed;overflow:hidden;pointer-events:none;z-index:30}
+.rp i{position:absolute;border-radius:50%;background:currentColor;opacity:.22;animation:rp .5s ease-out forwards}
+@keyframes rp{from{transform:scale(0)}to{transform:scale(1);opacity:0}}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h2 .ic{color:var(--p);margin-inline-end:6px}
+#mfab .ic{width:24px;height:24px}
+nav:not([hidden]){transition:transform .3s ease-in-out,opacity .3s ease-in-out,visibility .3s}
+#cfab{right:max(16px,calc(50% - 224px));z-index:6;background:linear-gradient(135deg,#FB923C,#EC4899);color:#fff;box-shadow:0 8px 22px #ec489980;opacity:0;visibility:hidden;transform:translateY(60px) scale(.3);transition:transform .3s ease-in-out,opacity .3s ease-in-out,visibility .3s}
+#cfab.show{opacity:1;visibility:visible;transform:none;transition-delay:.15s}
+#cfab .ic,#qfab .ic{width:26px;height:26px}
+#dock{position:fixed;left:max(8px,calc(50% - 232px));right:max(8px,calc(50% - 232px));bottom:calc(8px + env(safe-area-inset-bottom));height:70px;border-radius:35px;background:#1a1a1acc;backdrop-filter:blur(14px);border:1px solid #ffffff1c;box-shadow:0 8px 24px #0006}
+body.light #dock{background:#ffffffd9;border-color:#0002}
+#fab,#mfab{bottom:calc(16px + env(safe-area-inset-bottom))}
+#qfab{left:max(80px,calc(50% - 160px));right:max(80px,calc(50% - 160px));width:auto;border-radius:27px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:8px;background:linear-gradient(135deg,#7C3AED,#2563EB);color:#fff;box-shadow:0 8px 20px #7c3aed70;animation:qin .3s .2s ease-in-out backwards}
+@keyframes qin{from{opacity:0;transform:translateY(40px) scale(.5)}}
+main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+nav:not([hidden]),#ai{bottom:calc(88px + env(safe-area-inset-bottom))}
+.gc{background:linear-gradient(135deg,#1d5fa8e6,#14896fe6 55%,#22a565e6);border:1px solid #fff4;border-radius:28px;padding:22px;color:#fff;box-shadow:0 14px 30px #14896f40,inset 0 1px #fff5}
+.gc h2{margin:0 0 4px;font-size:22px}.gc p{margin:0 0 16px;line-height:1.7}.gc>.ic{width:46px;height:46px;margin-bottom:10px}
+.gc button,body.light .gc button{background:#fff;color:#0b3d2a;font-weight:700;width:100%}
+#qz{position:fixed;inset:0;z-index:8;overflow:auto;overscroll-behavior:contain;background:radial-gradient(circle at 100% 0,#14896f40,transparent 55%),#0D0D0D;padding:calc(16px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));animation:in .3s ease-in-out}
+body.light #qz{background:radial-gradient(circle at 100% 0,#14896f30,transparent 55%),#f2f3f5}
+@keyframes in{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.qw{max-width:448px;margin:auto;display:flex;flex-direction:column;gap:12px}
+.qw button:not(.p,.ib){background:color-mix(in srgb,var(--c) 75%,transparent);border:1px solid #8884;text-align:start;min-height:56px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 16px #0002}
+.qw button.ok,body.light .qw button.ok{background:#0f8a4d;color:#fff;animation:bounce .4s}
+.qw button.no,body.light .qw button.no{background:#c62f3b;color:#fff;animation:shake .35s}
+@keyframes bounce{40%{transform:scale(1.04)}}@keyframes shake{30%{transform:translateX(7px)}70%{transform:translateX(-7px)}}
+</style>
+<script>
+(()=>{
+const D={dumb:'M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12',food:'M12 7c-6-4-10 2-7 9 2 5 5 5 7 3 2 2 5 2 7-3 3-7-1-13-7-9zM12 7c0-3 2-4 4-4',pill:'M10 21a5 5 0 01-7-7L14 3a5 5 0 017 7zM8.5 8.5l7 7',fire:'M12 3c1 5 7 6 7 11a7 7 0 01-14 0c0-3 2-5 3-6 0 2 1 3 2 3 2-2 2-5 2-8z',up:'M3 17l6-6 4 4 8-9M15 6h6v6',heart:'M12 21C-4 11 5-1 12 7c7-8 16 4 0 14z',bulb:'M9 18h6M10 21h4M8 14a6 6 0 118 0c-1 1-1 2-1 4H9c0-2 0-3-1-4z',cup:'M7 4h10v5a5 5 0 01-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v6M8 21h8',menu:'M4 6h16M4 12h16M4 18h16',calc:'M6 3h12v18H6zM9 7h6M9 12h1M14 12h1M9 16h1M14 16h1',x:'M6 6l12 12M18 6L6 18',lock:'M6 11h12v10H6zM9 11V8a3 3 0 016 0v3',back:'M9 5l7 7-7 7'};
+const I=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${D[n]}"/></svg>`;
+const CATS=[['التمارين','dumb'],['التغذية','food'],['المكملات','pill'],['خسارة الدهون','fire'],['بناء العضلات','up'],['الصحة','heart'],['معلومات عامة','bulb']],LV=['مبتدئ','متوسط','متقدم'];
+/* لكل قسم: 3 مستويات، وأول اختيار هو الصحيح */
+const B=[
+[`أي تمرين يستهدف الصدر أساسًا؟|بنش برس|السكوات|العقلة|رفع السمانة
+ما الهدف من الإحماء؟|تجهيز العضلات والمفاصل|زيادة الوزن المرفوع للضعف|حرق كل الدهون|الاستغناء عن الراحة
+السكوات يعمل أساسًا على|الفخذين والأرداف|البايسبس|الصدر|الساعدين`,
+`أي تمرين مركب؟|الرفعة المميتة|تبادل البايسبس|رفرفة جانبية|تمديد الترايسبس
+العقلة تستهدف أساسًا|عضلات الظهر العريضة|الصدر|أوتار الركبة|السمانة
+أي تمرين يستهدف خلف الفخذ؟|الرفعة الرومانية|ضغط الكتف|الضغط الضيق|رفع السمانة`,
+`ماذا يعني RIR 2؟|بقاء تكرارين قبل الفشل|مجموعتان فقط|راحة دقيقتين|تمرينان للعضلة
+المرحلة اللامركزية هي|إطالة العضلة تحت الحمل|تقصير العضلة|الثبات دون حركة|الراحة بين المجموعات
+ما المقصود بالأسبوع الخفيف (Deload)؟|خفض الحمل مؤقتًا للاستشفاء|رفع أقصى وزن يوميًا|التوقف شهرين|كارديو فقط`],
+[`أي طعام غني بالبروتين؟|صدر الدجاج|التفاح|الأرز الأبيض|زيت الزيتون
+المصدر الأساسي لطاقة التمرين الشديد|الكربوهيدرات|الفيتامينات|الماء|الألياف
+أي مصدر للدهون الصحية؟|المكسرات|السكر|المشروبات الغازية|الخبز الأبيض`,
+`كم سعرة في غرام البروتين تقريبًا؟|4|9|7|2
+كم سعرة في غرام الدهون تقريبًا؟|9|4|7|12
+أي طعام غني بالألياف؟|العدس|البيض|الدجاج|الزيت`,
+`البروتين الشائع لبناء العضل لكل كغ يوميًا|1.6 إلى 2.2 غ|0.3 إلى 0.5 غ|4 إلى 5 غ|6 غ فأكثر
+أي حمض أميني يرتبط بتحفيز بناء البروتين؟|الليوسين|الجلايسين|التورين|الألانين
+التأثير الحراري للطعام أعلى في|البروتين|الدهون|الكربوهيدرات|الكحول`],
+[`هل المكملات ضرورية لكل متمرن؟|لا، الغذاء هو الأساس|نعم، دائمًا|نعم، للمبتدئ فقط|لا تقدم أي فائدة لأحد
+بروتين الواي مصدره|الحليب|اللحم|الصويا|القمح
+أي مادة منبهة في القهوة؟|الكافيين|الكرياتين|الكازين|الجلوتامين`,
+`الجرعة اليومية الشائعة للكرياتين للبالغين|3 إلى 5 غ|30 إلى 40 غ|100 غ|نصف غرام أسبوعيًا
+الكازين مقارنة بالواي|أبطأ هضمًا|أسرع هضمًا|خالٍ من البروتين|نباتي المصدر
+متى يُفضل تجنب الكافيين؟|قبل النوم بساعات|في الصباح|قبل التمرين بساعة دائمًا|مع الإفطار`,
+`الكرياتين يدعم أساسًا|الجهد القصير الشديد|الماراثون فقط|النظر|مرونة المفاصل
+البيتا ألانين قد يسبب|وخزًا مؤقتًا بالجلد|نعاسًا شديدًا|تساقط الأسنان|زيادة الطول
+ماذا يفيد الفحص من جهة مستقلة للمكمل؟|التأكد من محتواه ونقائه|ضمان نتائج فورية|جعله دواءً|مضاعفة مفعوله`],
+[`الشرط الأساسي لخسارة الدهون|عجز في السعرات|شرب الخل|التعرق الكثير|ترك الكربوهيدرات تمامًا
+هل تمارين البطن تحرق دهون البطن وحدها؟|لا|نعم دائمًا|نعم ليلًا فقط|نعم مع الحزام
+أي عادة تزيد الحرق اليومي؟|المشي|الجلوس الطويل|السهر|تفويت الماء`,
+`لماذا نتمرن بالأوزان أثناء التنشيف؟|للحفاظ على العضل|لمنع التعرق|لزيادة الدهون|للاستغناء عن البروتين
+معدل نزول أسبوعي معقول غالبًا|0.5 إلى 1% من الوزن|5% من الوزن|10% من الوزن|15% من الوزن
+تغير الوزن خلال يوم واحد سببه غالبًا|السوائل والطعام|دهون جديدة|فقدان العضل كله|تغير العظام`,
+`NEAT تعني الطاقة المصروفة في|الحركة خارج التمرين|الهضم|النوم|رفع الأوزان
+التكيف الأيضي أثناء الحمية يعني|انخفاض صرف الطاقة|توقف الحرق تمامًا|تحول العضل لدهون|زيادة الطول
+العجز اليومي الأكبر جدًا قد يؤدي إلى|خسارة عضل أكثر|بناء عضل أسرع|نوم أفضل دائمًا|قوة أعلى`],
+[`متى تتعافى العضلات وتنمو؟|أثناء الراحة|أثناء الرفع فقط|أثناء الإحماء|لا تحتاج وقتًا
+التدرج في الحمل يعني|زيادة التحدي تدريجيًا|تغيير النادي أسبوعيًا|رفع الأقصى يوميًا|تقليل الأوزان دائمًا
+أهم مغذٍّ لإصلاح العضل|البروتين|السكر|الملح|الألياف`,
+`عدد مرات تدريب العضلة المناسب غالبًا أسبوعيًا|مرتان|مرة كل شهر|14 مرة|لا يهم أبدًا
+لزيادة العضل يساعد|فائض صغير من السعرات|صيام طويل|عجز كبير|ترك البروتين
+التكرارات قرب الفشل مهمة لأنها|تحفز ألياف أكثر|تلغي الحاجة للنوم|تمنع الإصابات تمامًا|تحرق العظام`,
+`الآلية الأهم لتضخم العضلات|الشد الميكانيكي|كمية العرق|ألم اليوم التالي|حرارة الجو
+حجم التدريب يقاس غالبًا بعدد|المجموعات الصعبة أسبوعيًا|دقائق التواجد بالنادي|الأجهزة المستخدمة|أكواب الماء
+الراحة المناسبة للتمارين المركبة الثقيلة|2 إلى 3 دقائق|5 ثوانٍ|20 دقيقة|بلا راحة`],
+[`ساعات النوم الموصى بها للبالغين|7 إلى 9|3 إلى 4|12 إلى 14|5 فقط
+ألم الصدر أثناء التمرين يعني|أوقف واطلب المساعدة|أكمل بقوة|زد الوزن|اشرب قهوة
+أي مشروب أفضل للترطيب اليومي؟|الماء|المشروب الغازي|مشروب الطاقة|العصير المحلى`,
+`النشاط الهوائي المتوسط الموصى به أسبوعيًا|150 دقيقة على الأقل|15 دقيقة|1000 دقيقة|لا حاجة له
+تمارين المقاومة يوصى بها أسبوعيًا|يومين على الأقل|مرة سنويًا|لا يوصى بها|مرة شهريًا
+ألم حاد في المفصل أثناء الرفع|توقف وافحصه|تجاهله|ضاعف التكرارات|غيّر الموسيقى`,
+`علامة تحتمل الإفراط في التدريب|تراجع أداء مستمر|تحسن القوة|نوم عميق|شهية طبيعية
+حبس النفس مع رفع ثقيل (فالسالفا)|يرفع ضغط الدم مؤقتًا|يخفض الضغط دائمًا|بلا أي تأثير|يعالج القلب
+VO2max مقياس لـ|اللياقة القلبية التنفسية|قوة القبضة|مرونة الظهر|كثافة العظم`],
+[`كم عضلة رأسية في البايسبس؟|رأسان|رأس واحد|أربعة|ستة
+أكبر عضلة في الجسم|الألوية العظمى|البايسبس|السمانة|الرقبة
+المجموعة (Set) هي|تكرارات متتالية|يوم تدريب|نوع جهاز|وجبة`,
+`العضلة التي تمد الكوع|الترايسبس|البايسبس|الصدرية|شبه المنحرفة
+رفع الأثقال الأولمبي يشمل|الخطف والنتر|البنش والسكوات|العقلة والضغط|الجري والسباحة
+كم رأسًا للعضلة رباعية الفخذ؟|أربعة|اثنان|ثلاثة|خمسة`,
+`رفعات القوة البدنية (Powerlifting)|سكوات وبنش ورفعة مميتة|خطف ونتر|عقلة ومتوازي وضغط|جري ووثب ورمي
+جزيء الطاقة المباشر للعضلة|ATP|DNA|الهيموغلوبين|الأنسولين
+مخزون الكربوهيدرات في العضلات يسمى|الجلايكوجين|الكولاجين|الكيراتين|الميوسين`]
+].map(c=>c.map(l=>l.split('\n').map(q=>q.split('|'))));
+let el,lv,cat,qs,i,good,chosen;
+const mix=a=>{a=[...a];for(let j=a.length-1;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}return a};
+function draw(h){el.innerHTML=`<div class="qw"><div class="r"><button class="ib" data-a="qz:close" aria-label="رجوع">${I('back')}</button><b>تحدي الجيم</b><span style="width:44px"></span></div>${h}</div>`}
+const levels=()=>draw(`<h1>اختر المستوى</h1>${LV.map((l,n)=>`<button data-a="qz:lv:${n}">${I(['dumb','up','fire'][n])}${l}</button>`).join('')}`);
+const cats=()=>draw(`<h1>اختر القسم</h1><span class="m">المستوى: ${LV[lv]}</span>${CATS.map((c,n)=>`<button data-a="qz:cat:${n}">${I(c[1])}${c[0]}</button>`).join('')}`);
+function ask(){const q=qs[i],answered=chosen!=null;el.scrollTop=0;
+draw(`<div class="bar"><i style="width:${(i+answered)/qs.length*100}%"></i></div><span class="m">${CATS[cat][0]}، السؤال ${i+1} من ${qs.length}</span><div class="c"><h2>${q.t}</h2></div>${q.o.map((o,n)=>`<button data-a="qz:ans:${n}" class="${answered?(o==q.a?'ok':n==chosen?'no':''):''}">${o}</button>`).join('')}${answered?`<p role="status">${q.o[chosen]==q.a?'إجابة صحيحة، أحسنت!':'إجابة خاطئة. الصحيح: <b>'+q.a+'</b>'}</p><button class="p" data-a="qz:next">${i<qs.length-1?'السؤال التالي':'عرض النتيجة'}</button>`:''}`)}
+function end(){const p=Math.round(good/qs.length*100);draw(`<div class="c center">${I('cup')}<h1>${p}%</h1><p>${p==100?'أداء ممتاز':p>=60?'أداء جيد، اقتربت من الكمال':'تحتاج مراجعة، جرّب مرة أخرى'}</p></div><div class="g">${stat('إجابات صحيحة',good)}${stat('إجابات خاطئة',qs.length-good)}</div><button class="p" data-a="qz:retry">إعادة الاختبار</button><button data-a="qz:levels">تغيير المستوى أو القسم</button>`)}
+function start(){qs=mix(B[cat][lv]).map(q=>({t:q[0],a:q[1],o:mix(q.slice(1))}));i=good=0;chosen=null;ask()}
+function shut(){if(el){el.remove();el=null;document.body.style.overflow=''}}
+const oc=document.onclick;
+document.onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!b.dataset.a.startsWith('qz:'))return oc(e);
+const[,a,v]=b.dataset.a.split(':');
+if(a=='open'){el=document.createElement('div');el.id='qz';el.setAttribute('role','dialog');['touchstart','touchmove','touchend'].forEach(t=>el.addEventListener(t,x=>x.stopPropagation(),{passive:true}));document.body.append(el);document.body.style.overflow='hidden';history.pushState('p','');return levels()}
+if(a=='close')return history.back();
+if(a=='lv'){lv=+v;cats()}if(a=='cat'){cat=+v;start()}
+if(a=='ans'&&chosen==null){chosen=+v;if(qs[i].o[chosen]==qs[i].a)good++;const y=el.scrollTop;ask();el.scrollTop=y}
+if(a=='next'){if(++i<qs.length){chosen=null;ask()}else end()}
+if(a=='retry')start();if(a=='levels')levels()};
+addEventListener('popstate',e=>{if(el){shut();e.stopImmediatePropagation()}},true);
+const HI={'تقدمك':'up','آخر تمرين':'dumb','مقترح لك':'bulb','المدرب الذكي':'heart','الإعدادات':'menu','وجباتك':'food','القوة':'dumb','الإنجازات':'cup','الأوسمة':'cup','ملخصك':'up','المظهر':'bulb'};
+const qf=document.createElement('button');qf.id='qfab';qf.className='fab';qf.dataset.a='qz:open';qf.setAttribute('aria-label','تحدي الأسئلة');qf.innerHTML=I('cup')+'تحدي الأسئلة';const dk=document.createElement('div');dk.id='dock';dk.hidden=true;document.body.prepend(dk);qf.hidden=true;document.body.append(qf);
+const cf=$('#cfab'),nv=$('#nav');cf.innerHTML=I('calc');
+new MutationObserver(()=>{const o=nv.classList.contains('open');if(o)cf.style.bottom=`calc(${100+nv.offsetHeight}px + env(safe-area-inset-bottom))`;cf.classList.toggle('show',o)}).observe(nv,{attributes:true,attributeFilter:['class']});
+const r=render;
+render=f=>{r(f);qf.hidden=dk.hidden=locked();if(locked()){shut();return}
+const app=$('#app');
+if(tab=='home')app.insertAdjacentHTML('beforeend',`<section class="gc">${I('cup')}<h2>تحدي الجيم</h2><p>اختبر معلوماتك في التمرين والتغذية والصحة عبر 7 أقسام و3 مستويات.</p><button data-a="qz:open">ابدأ الاختبار</button></section>`);
+app.querySelectorAll('h2').forEach(h=>{const n=HI[h.textContent];if(n)h.insertAdjacentHTML('afterbegin',I(n))});
+app.querySelectorAll('.c.r>:last-child').forEach(x=>{if(x.textContent=='🏅')x.innerHTML=I('cup');if(x.textContent=='🔒')x.innerHTML=I('lock')});};
+$('#mfab').innerHTML=I('menu');$('#ai [data-a=ai]').innerHTML=I('x');
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.btn');if(!b)return;const R=b.getBoundingClientRect(),s=Math.hypot(R.width,R.height)*2,w=document.createElement('div');w.className='rp';w.style.cssText=`left:${R.left}px;top:${R.top}px;width:${R.width}px;height:${R.height}px;border-radius:${getComputedStyle(b).borderRadius};color:${getComputedStyle(b).color}`;w.innerHTML=`<i style="width:${s}px;height:${s}px;left:${e.clientX-R.left-s/2}px;top:${e.clientY-R.top-s/2}px"></i>`;document.body.append(w);setTimeout(()=>w.remove(),500)},{passive:true});
+})();
+</script>
+<style>
+#dock,body.light #dock{box-shadow:0 10px 30px #0006}#dock{background:#1a1a1a99}body.light #dock{background:#ffffff99}
+#qfab{background:linear-gradient(135deg,#7C3AEDd9,#2563EBd9)}
+#dock,#fab,#mfab,#qfab{transition:transform .3s ease-in-out,opacity .3s ease-in-out,visibility .3s}
+body.dh :is(#dock,#fab,#mfab,#qfab){transform:translateY(120px);opacity:0;visibility:hidden}
+#kfab{right:max(82px,calc(50% - 158px));z-index:6;background:linear-gradient(135deg,#06B6D4,#14896f);color:#fff;box-shadow:0 8px 22px #06b6d480;opacity:0;visibility:hidden;transform:translateY(60px) scale(.3);transition:transform .3s ease-in-out,opacity .3s ease-in-out,visibility .3s}
+#kfab.show{opacity:1;visibility:visible;transform:none;transition-delay:.21s}
+#ai:not([hidden])~#kfab{display:none}
+#tm{z-index:8}.big{font-size:46px;font-weight:700;text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#tm .qw button:not(.p,.ib){justify-content:center;text-align:center;min-height:46px;padding:8px}
+#tm .qw button.on,body.light #tm .qw button.on{background:var(--p);color:#05230f;font-weight:700}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#tm .days button{font-size:11px;padding:4px 0!important}
+#ring{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;background:#0D0D0Df2;color:#fff}
+.lg svg{display:block;margin:0 auto 6px}
+</style>
+<script>
+(()=>{
+const DN=['أحد','اثن','ثلا','أرب','خمي','جمع','سبت'],p2=n=>String(n).padStart(2,'0');
+const fmt=(ms,cs)=>{const t=Math.max(0,ms),h=t/36e5|0,m=(t/6e4|0)%60,s=(t/1e3|0)%60;return (h?p2(h)+':':'')+p2(m)+':'+p2(s)+(cs?'.'+p2((t/10|0)%100):'')};
+let el,view='clock',days=[],ac,beep,prev=Date.now();
+const sw=()=>S.sw||(S.sw={start:0,acc:0,laps:[]}),tmr=()=>S.tmr||(S.tmr={end:0,left:0,dur:60000}),al=()=>S.alarms||(S.alarms=[]);
+const elapsed=()=>sw().acc+(sw().start?Date.now()-sw().start:0),remain=()=>tmr().end?tmr().end-Date.now():tmr().left||tmr().dur;
+const b=(t,a,c='')=>`<button class="${c}" data-t="${a}">${t}</button>`;
+const V2={
+clock:()=>`<div class="c"><div class="big" id="tv"></div><div class="center m" id="td"></div></div>${[['مكة المكرمة','Asia/Riyadh'],['القاهرة','Africa/Cairo'],['دبي','Asia/Dubai'],['لندن','Europe/London'],['نيويورك','America/New_York'],['طوكيو','Asia/Tokyo']].map(z=>row(z[0],'',`<b dir="ltr" data-z="${z[1]}"></b>`)).join('')}`,
+alarm:()=>`<div class="c" style="display:grid;gap:10px"><input id="at" type="time" value="07:00" aria-label="وقت المنبه"><input id="an" placeholder="اسم المنبه" aria-label="اسم المنبه"><span class="m">التكرار (بدون اختيار = مرة واحدة)</span><div class="days">${DN.map((d,i)=>b(d,'day:'+i,days.includes(i)?'on':'')).join('')}</div>${b('أضف المنبه','add','p')}</div>${al().map((a,i)=>row(`<b class="n" dir="ltr">${a.t}</b>`,esc(a.name||'منبه')+'، '+(a.days.length?a.days.map(d=>DN[d]).join(' '):'مرة واحدة'),`<div class="r">${b(a.on?'مفعل':'متوقف','tog:'+i,a.on?'on':'')}${b('حذف','del:'+i)}</div>`)).join('')||'<p class="m center">أضف أول منبه من الأعلى.</p>'}<p class="m">المنبه والمؤقت يرنّان والتطبيق مفتوح فقط، فلا تعتمد عليهما للاستيقاظ.</p>`,
+stop:()=>`<div class="c big" id="tv"></div><div class="g">${b(sw().start?'إيقاف':'ابدأ','sw','p')}${b(sw().start?'لفة':'تصفير',sw().start?'lap':'swr')}</div>${sw().laps.map((l,i)=>row('لفة '+(sw().laps.length-i),'',`<b dir="ltr">${fmt(l,1)}</b>`)).join('')}`,
+timer:()=>`<div class="c big" id="tv"></div><div class="tabs">${[[30,'30 ث'],[60,'1 د'],[90,'90 ث'],[180,'3 د']].map(x=>b(x[1],'set:'+x[0])).join('')}</div><div class="c g"><input id="tmi" type="number" min="0" placeholder="دقائق" aria-label="دقائق"><input id="tse" type="number" min="0" max="59" placeholder="ثوانٍ" aria-label="ثوانٍ">${b('ضبط','custom','w')}</div><div class="g">${b(tmr().end?'إيقاف مؤقت':'ابدأ','run','p')}${b('إعادة','tr')}</div>`};
+function tick(){if(!el)return;const t=el.querySelector('#tv'),n=new Date();if(!t)return;
+if(view=='clock'){t.textContent=n.toLocaleTimeString('en-GB');el.querySelector('#td').textContent=n.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});el.querySelectorAll('[data-z]').forEach(x=>x.textContent=n.toLocaleTimeString('en-GB',{timeZone:x.dataset.z,hour:'2-digit',minute:'2-digit'}))}
+else t.textContent=view=='stop'?fmt(elapsed(),1):fmt(remain()+999)}
+function draw(){const y=el.scrollTop;el.innerHTML=`<div class="qw"><div class="r">${b('✕','close','ib')}<b>الساعة</b><span style="width:44px"></span></div><div class="tabs">${[['clock','الساعة'],['alarm','المنبه'],['stop','الإيقاف'],['timer','المؤقت']].map(v=>b(v[1],'view:'+v[0],view==v[0]?'on':'')).join('')}</div>${V2[view]()}</div>`;el.scrollTop=y;tick()}
+function audio(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}
+function ring(name){if($('#ring'))return;const d=document.createElement('div');d.id='ring';d.setAttribute('role','alertdialog');d.innerHTML=`<h1>${esc(name)}</h1><button class="p">إيقاف</button><button>غفوة 5 دقائق</button>`;document.body.append(d);
+const play=()=>{navigator.vibrate&&navigator.vibrate([300,150,300]);if(!ac)return;[0,.25,.5].forEach(x=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start(ac.currentTime+x);o.stop(ac.currentTime+x+.15)})};play();beep=setInterval(play,1200);
+const [off,later]=d.querySelectorAll('button');const end=()=>{clearInterval(beep);d.remove()};off.onclick=end;later.onclick=()=>{S.snooze={at:Date.now()+3e5,name};save();end()}}
+function check(){const now=Date.now(),n=new Date();let ch=false;
+al().forEach(a=>{const[h,m]=a.t.split(':'),x=new Date();x.setHours(+h,+m,0,0);if(a.on&&x>prev&&x<=now&&(!a.days.length||a.days.includes(n.getDay()))){ring(a.name||'المنبه');if(!a.days.length){a.on=false;ch=true}}});
+if(S.snooze&&S.snooze.at<=now){ring(S.snooze.name);delete S.snooze;ch=true}
+if(tmr().end&&tmr().end<=now){tmr().end=tmr().left=0;ch=true;ring('انتهى المؤقت')}
+prev=now;if(ch){save();if(el)draw()}}
+function act(a,v){const s=sw(),t=tmr();audio();
+if(a=='close')return history.back();
+if(a=='view')view=v;
+if(a=='day'){v=+v;days=days.includes(v)?days.filter(d=>d!=v):[...days,v]}
+if(a=='add'){const time=el.querySelector('#at').value;if(!time)return;al().push({t:time,name:el.querySelector('#an').value,days,on:true});days=[]}
+if(a=='tog')al()[v].on=!al()[v].on;if(a=='del')al().splice(v,1);
+if(a=='sw'){if(s.start){s.acc=elapsed();s.start=0}else s.start=Date.now()}
+if(a=='lap')s.laps.unshift(elapsed());if(a=='swr')S.sw={start:0,acc:0,laps:[]};
+if(a=='set'){t.dur=v*1000;t.end=t.left=0}
+if(a=='custom'){const ms=((+el.querySelector('#tmi').value||0)*60+(+el.querySelector('#tse').value||0))*1000;if(ms>0){t.dur=ms;t.end=t.left=0}}
+if(a=='run'){if(t.end){t.left=remain();t.end=0}else{t.end=Date.now()+remain();t.left=0}}
+if(a=='tr')t.end=t.left=0;
+save();draw()}
+function shut(){if(el){el.remove();el=null;document.body.style.overflow=''}}
+const k=document.createElement('button');k.id='kfab';k.className='fab';k.setAttribute('aria-label','الساعة والمنبه');k.innerHTML='<svg class="ic" viewBox="0 0 24 24" style="width:26px;height:26px"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M5 3L2 6M19 3l3 3"/></svg>';k.hidden=locked();document.body.append(k);
+const nv=$('#nav');new MutationObserver(()=>{const o=nv.classList.contains('open');if(o)k.style.bottom=`calc(${100+nv.offsetHeight}px + env(safe-area-inset-bottom))`;k.classList.toggle('show',o)}).observe(nv,{attributes:true,attributeFilter:['class']});
+k.onclick=e=>{e.stopPropagation();nv.classList.remove('open');audio();el=document.createElement('div');el.id='tm';el.setAttribute('role','dialog');el.id='tm';
+el.style.cssText='position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;padding:calc(16px + env(safe-area-inset-top)) 16px 40px';el.style.background=S.light?'#f2f3f5':'#0D0D0D';
+el.onclick=x=>{x.stopPropagation();const q=x.target.closest('[data-t]');if(q)act(...q.dataset.t.split(':'))};
+['touchstart','touchmove','touchend'].forEach(t=>el.addEventListener(t,x=>x.stopPropagation(),{passive:true}));
+document.body.append(el);document.body.style.overflow='hidden';history.pushState('p','');draw()};
+addEventListener('popstate',e=>{if(el){shut();e.stopImmediatePropagation()}},true);
+document.addEventListener('pointerdown',()=>{if(ac||al().some(a=>a.on)||tmr().end)audio()},{passive:true});
+const r=render;render=f=>{r(f);k.hidden=locked();if(locked())shut()};
+setInterval(check,500);setInterval(()=>{if(el&&!document.hidden)tick()},100);
+let ly=scrollY;addEventListener('scroll',()=>{const y=Math.max(0,scrollY),d=y-ly;if(Math.abs(d)<8)return;const end=innerHeight+y>=document.documentElement.scrollHeight-4;
+document.body.classList.toggle('dh',d>0&&y>40&&!end&&$('#ai').hidden);if(d>0)nv.classList.remove('open');ly=y},{passive:true});
+})();
 </script>
 </body>
 </html>
