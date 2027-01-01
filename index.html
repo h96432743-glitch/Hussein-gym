@@ -38,8 +38,39 @@ img,video{max-width:100%;border-radius:16px}
 [hidden]{display:none!important}
 body.light{color-scheme:light;--c:#fff;--m:#555;background:#f2f3f5;color:#111}body.light button:not(.p,.fab),body.light input,body.light .btn{background:#e6e8eb;color:#111}body.light .hero{background:linear-gradient(145deg,#d8f7e7,#fff 70%)}body.light nav{background:#fffd;border-color:#0002}body.light nav button:not(.p){background:none;color:#555}body.light nav button.on{color:#111}
 </style>
+<style>
+html,body{overscroll-behavior:none}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none}
+nav button{border-radius:17px;transition:transform .3s,box-shadow .3s,background .3s}
+nav button.on{transform:translateY(-4px);background:color-mix(in srgb,var(--p) 14%,var(--c));box-shadow:0 8px 18px color-mix(in srgb,var(--p) 38%,transparent),inset 0 1px #fff5}
+body.light{--p-ink:#067a45}body.light nav button.on{color:var(--p-ink)}
+.acct{background:linear-gradient(120deg,#1d5fa8,#14896f 55%,#22a565);color:#fff;border-radius:24px;padding:18px;box-shadow:0 12px 26px #14896f45}
+.acct .m{color:#ffffffd9}
+.top{display:flex;justify-content:space-between}.ib,body.light button.ib{width:44px;height:44px;min-height:44px;padding:0;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--c);color:inherit;box-shadow:0 5px 14px #0002}
+.acct .ib,body.light .acct .ib{background:#ffffff30;color:#fff;margin-inline-start:auto}
+#ai:not([hidden]){animation:pop .45s cubic-bezier(.2,1.3,.4,1);transform-origin:bottom left}
+@keyframes pop{from{opacity:0;transform:translateY(50px) scale(.4)}}
+#log{max-height:45vh;overscroll-behavior:contain}#log div{line-height:1.8;animation:f .3s}
+#log h4{margin:0 0 4px;font-size:15px}#log ul{margin:4px 0;padding-inline-start:20px}#log p{margin:4px 0}
+details summary{cursor:pointer;font-weight:700;min-height:30px}details p{line-height:1.9;margin:8px 0 0}
+#toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#222e;color:#fff;padding:10px 18px;border-radius:30px;font-size:13px;white-space:nowrap;z-index:9}
+#splash{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#f2f3f5;transition:opacity .5s,visibility .5s}
+body:not(.light) #splash{background:#0D0D0D}#splash.out{opacity:0;visibility:hidden}
+#splash svg{overflow:visible}#splash .logo{filter:drop-shadow(0 14px 12px #14896f66);animation:lift 1s .6s ease-in-out}
+.L{animation:inL .7s cubic-bezier(.2,1.4,.4,1) both}.R{animation:inR .7s cubic-bezier(.2,1.4,.4,1) both}
+.B{transform-origin:70px 60px;animation:bar .4s .35s both}.sh{transform-origin:70px 128px;animation:shd 1s .6s ease-in-out}
+@keyframes inL{from{transform:translateX(-70px);opacity:0}}@keyframes inR{from{transform:translateX(70px);opacity:0}}
+@keyframes bar{from{transform:scaleX(0)}}@keyframes lift{40%{transform:translateY(-16px)}70%{transform:translateY(3px)}}@keyframes shd{40%{transform:scale(.7);opacity:.5}}
+</style>
 </head>
-<body>
+<body class="light">
+<div id="splash" aria-hidden="true"><svg width="170" height="170" viewBox="0 0 140 140">
+<defs><linearGradient id="hg" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="130" y2="110"><stop stop-color="#2374c6"/><stop offset="1" stop-color="#1fb866"/></linearGradient></defs>
+<ellipse class="sh" cx="70" cy="128" rx="48" ry="6" fill="#0003"/>
+<g class="logo" fill="url(#hg)"><g class="L"><rect x="14" y="32" width="12" height="56" rx="6"/><rect x="30" y="14" width="22" height="92" rx="10"/></g>
+<rect class="B" x="48" y="51" width="44" height="18"/>
+<g class="R"><rect x="88" y="14" width="22" height="92" rx="10"/><rect x="114" y="32" width="12" height="56" rx="6"/></g></g></svg></div>
 <main id="app"></main>
 <nav id="nav" aria-label="التنقل"></nav>
 <div id="ai" class="c" role="dialog" aria-label="المساعد الذكي" hidden><div class="r"><b>المساعد الذكي</b><button data-a="ai" aria-label="إغلاق">✕</button></div><div id="log" aria-live="polite"><div>أهلًا! اسألني عن الوزن أو التمرين أو الأكل.</div></div><div class="g"><button data-a="ask:الوزن">وزن مقترح</button><button data-a="ask:الأكل">نظام غذائي</button><button data-a="ask:تمرين">تمرين مقترح</button><button data-a="ask:نصيحة">نصيحة اليوم</button></div><form id="chat" class="r" style="margin-top:10px"><input name="q" placeholder="اكتب سؤالك" aria-label="سؤالك" required><button class="p">إرسال</button></form></div>
@@ -147,6 +178,83 @@ document.onchange=e=>{const k=e.target.dataset.photo,file=e.target.files&&e.targ
 setInterval(()=>{if(!rest)return;rest--;const t=$('#timer');if(t){t.style.setProperty('--v',rest/S.rt*100+'%');t.firstChild.textContent=rest+'s'}},1000);
 $('#app').innerHTML='<div class="sk"></div><div class="sk" style="height:220px"></div><div class="sk"></div>';
 setTimeout(()=>render(true),700);
+</script>
+<script>
+if(!S.v2){S.v2=1;S.light=true;save()}
+setTimeout(()=>$('#splash').classList.add('out'),2100);
+/* photos */
+const db=new Promise((ok,no)=>{const r=indexedDB.open('gym-media',1);r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const show=(k,f)=>photos[k]={url:URL.createObjectURL(f),video:f.type.startsWith('video')};
+db.then(d=>{d.transaction('m').objectStore('m').openCursor().onsuccess=e=>{const c=e.target.result;if(c){show(c.key,c.value);c.continue()}else render()}}).catch(()=>{});
+navigator.storage&&navigator.storage.persist&&navigator.storage.persist();
+function toast(t){let e=$('#toast');if(e)e.remove();e=document.createElement('p');e.id='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2200)}
+document.onchange=e=>{const k=e.target.dataset.photo,f=e.target.files&&e.target.files[0];if(!k||!f)return;show(k,f);render();
+const fail=()=>toast('تعذر حفظ الملف، جرّب ملفًا أصغر');
+db.then(d=>{const t=d.transaction('m','readwrite');t.objectStore('m').put(f,k);t.onabort=fail}).catch(fail)};
+/* knowledge: title|keywords|text */
+const KB=`البروتين|بروتين عضل|يحتاج من يتمرن بالأوزان غالبًا 1.6–2.2 غ لكل كغ من وزنه. مصادره: الدجاج، البيض، السمك، اللحم، الزبادي اليوناني، العدس والفول.
+الكربوهيدرات|كارب نشويات طاقه|وقود التمرين الأساسي. اختر الأرز والشوفان والبطاطا والخبز الأسمر والفواكه.
+الدهون الصحية|دهون زيت|ضرورية للهرمونات: زيت الزيتون، المكسرات، الأفوكادو، السمك الدهني.
+شرب الماء|ماء مياه عطش|ابدأ بنحو 30–35 مل لكل كغ يوميًا وزد مع الحر والعرق.
+قبل التمرين|قبل اكل وجبه|وجبة فيها كارب وبروتين قبل التمرين بساعة إلى ثلاث، مثل الموز مع الزبادي.
+بعد التمرين|بعد اكل استشفاء|تناول وجبة متوازنة خلال ساعات قليلة: بروتين 20–40 غ مع كارب.
+الكرياتين|كرياتين مكمل|من أكثر المكملات دراسة. الجرعة الشائعة للبالغين 3–5 غ يوميًا. استشر الطبيب إن كانت لديك مشكلة في الكلى.
+الكافيين|كافيين قهوه|قد يحسن الأداء. تجنبه قبل النوم بست ساعات على الأقل.
+بروتين الواي|واي مكمل بودر|طعام مساعد وليس ضرورة إن كنت تكمل بروتينك من الأكل.
+النوم|نوم سهر|7–9 ساعات للبالغين. العضلات تتعافى أثناء الراحة.
+الإحماء|احماء تسخين|5–10 دقائق مشي أو دراجة ثم مجموعات خفيفة من أول تمرين.
+الإطالة|اطاله مرونه|حركات ديناميكية قبل التمرين، وإطالة ثابتة بعده.
+زيادة الحمل|تطور قوه وزن زياده|زد التكرارات أولًا، ثم الوزن بنحو 2.5 كغ عندما يصبح أداؤك ثابتًا.
+الراحة بين المجموعات|راحه مجموعات|2–3 دقائق للتمارين المركبة، و60–90 ثانية للعزل.
+بنش برس|بنش صدر|ثبّت لوحي الكتف، وقدماك على الأرض، وانزل بالبار إلى منتصف الصدر بتحكم.
+السكوات|سكوات رجل ارجل|ظهر محايد، ركبتان باتجاه أصابع القدم، وانزل بقدر ما تتحكم.
+الرفعة المميتة|ديدلفت رفعه ظهر|البار قريب من الساق، الظهر مستقيم، وادفع الأرض بقدميك.
+العقلة|عقله سحب ظهر|ابدأ بالمساعدة أو السحب العلوي، واسحب بالمرفقين لأسفل.
+الضغط العسكري|كتف اكتاف ضغط|شد البطن ولا تقوّس أسفل الظهر وأنت ترفع فوق الرأس.
+تمارين الذراع|ذراع باي تراي|تبادل البايسبس والترايسبس، 10–15 مجموعة أسبوعيًا لكل عضلة تكفي أغلب الناس.
+تمارين البطن|بطن كرش كور|البلانك ورفع الرجلين تقويها. ظهورها يعتمد على نسبة الدهون كلها.
+خسارة الدهون|تخسيس تنشيف دهون انقاص|عجز بسيط في السعرات، بروتين كافٍ، أوزان، ومشي يومي.
+زيادة العضل|تضخيم ضخامه زياده|فائض صغير من السعرات، بروتين كافٍ، وتدريب كل عضلة مرتين أسبوعيًا.
+الكارديو|كارديو جري مشي قلب|150 دقيقة متوسطة أسبوعيًا هدف مناسب لصحة القلب.
+جدول المبتدئ|جدول برنامج مبتدئ|ثلاثة أيام للجسم كله: سكوات، بنش، سحب، ضغط كتف، بلانك. 3 مجموعات × 8–12.
+ألم العضلات|وجع الم تعب|الألم الخفيف بعد يوم أو يومين طبيعي. الألم الحاد أو في المفصل: أوقف التمرين وراجع طبيبًا.
+الثبات والملل|ملل ثبات التزام حماس|حدد أهدافًا صغيرة، سجّل أرقامك، وخذ أسبوعًا أخف كل 6–8 أسابيع عند التعب.
+السلامة|دوخه اغماء صدر نفس|عند ألم الصدر أو الدوخة الشديدة أو ضيق النفس غير المعتاد أوقف التمرين واطلب المساعدة الطبية فورًا.`.split('\n').map(l=>l.split('|'));
+const norm=t=>String(t).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const box=(t,items,note='')=>`<h4>${t}</h4><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>${note?`<p>${note}</p>`:''}`;
+function smart(q){const n=norm(q),w=+(n.match(/وزني\s*(\d+(\.\d+)?)/)||[])[1]||S.weights.at(-1),ht=+(n.match(/طولي\s*(\d+)/)||[])[1];
+if(/الم .*صدر|وجع .*صدر|دوخ|اغما|ضيق .*نفس/.test(n))return box('⚠️ توقف الآن',[KB.at(-1)[2]]);
+if(ht>100)return box('مؤشر كتلة الجسم',[`وزنك ${w} كغ وطولك ${ht} سم`,`المؤشر: <b>${(w/(ht/100)**2).toFixed(1)}</b>`,'الطبيعي للبالغين: 18.5 – 24.9'],'المؤشر لا يفرّق بين العضل والدهون.');
+if(/(كم|احتاج|احسب).*(بروتين|سعر|ماء|مياه)/.test(n))return box(`احتياجك التقريبي على وزن ${w} كغ`,[`البروتين: ${Math.round(w*1.6)} – ${Math.round(w*2.2)} غ`,`السعرات للثبات: حوالي ${Math.round(w*30)} – ${Math.round(w*35)}`,`الماء: حوالي ${(w*.035).toFixed(1)} لتر`],'تقديرات للبالغين الأصحاء، وتختلف حسب نشاطك.');
+if(/ملخص|يومي|تقدمي|انهارده|اليوم/.test(n))return box('ملخص يومك',[`السعرات: ${sum(1)} من ${S.gc}`,`البروتين: ${sum(2)} من ${S.gp} غ`,`الماء: ${S.water} من ${S.gw} مل`,`المجموعات: ${total()} من 12`],advice());
+const hits=KB.map(k=>[k,k[1].split(' ').filter(x=>n.includes(x)).length+(n.includes(norm(k[0]))?3:0)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,2);
+if(hits.length)return hits.map(x=>box(x[0][0],x[0][2].split('. ').filter(Boolean))).join('');
+return box('لم أفهم سؤالك جيدًا، جرّب مثلًا:',['كم أحتاج بروتين؟','وزني 80 طولي 175','جدول مبتدئ','ملخص يومي'])}
+say=q=>{for(const me of[1,0]){const d=document.createElement('div');if(me){d.className='me';d.textContent=q}else d.innerHTML=smart(q);$('#log').append(d)}const l=$('#log');l.scrollTop=l.lastChild.offsetTop-l.offsetTop};
+/* search page + back */
+const lens='<button class="ib" data-a="tab:info" aria-label="بحث"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>';
+const list=q=>KB.filter(k=>norm(k.join(' ')).includes(norm(q.trim()))).map(k=>`<details class="c"><summary>${k[0]}</summary><p>${k[2]}</p></details>`).join('')||'<p class="m">لا توجد نتائج، جرّب كلمة أقصر.</p>';
+V.info=()=>`<h1>المكتبة</h1><input id="q" type="search" placeholder="ابحث: بروتين، سكوات، نوم" aria-label="بحث">${list('')}`;
+document.addEventListener('input',e=>{if(e.target.id!='q')return;const i=e.target;while(i.nextSibling)i.nextSibling.remove();i.insertAdjacentHTML('afterend',list(i.value))});
+const h0=V.home,p0=V.profile;
+V.home=()=>h0().replace('<div class="r">','<div class="r acct">').replace('<button aria-label="الملف الشخصي"',lens+'<button aria-label="الملف الشخصي"');
+V.profile=()=>p0().replace('<div class="center">','<div class="center acct">');
+const r0=render;
+render=f=>{r0(f);document.documentElement.style.background=S.light?'#f2f3f5':'#0D0D0D';$('meta[name=theme-color]').content=S.light?'#f2f3f5':'#0D0D0D';
+if(!locked()&&tab!='home')$('#app').insertAdjacentHTML('afterbegin',`<div class="top"><button class="ib" data-a="back" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>${tab=='info'?'':lens}</div>`)};
+let stack=[];const go0=go;
+go=t=>{if(t==tab)return;stack.push(tab);history.pushState('p','');go0(t)};
+addEventListener('popstate',e=>{if(!$('#ai').hidden)$('#ai').hidden=true;else if(stack.length)go0(stack.pop());else if(tab!='home')go0('home');
+if(!e.state)toast('اضغط رجوع مرة أخرى للخروج')});
+document.addEventListener('click',()=>{if(!history.state)history.pushState('g','')},true);
+const c0=document.onclick;
+document.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a=='back')return history.back();
+if(a=='ai'){if($('#ai').hidden){$('#ai').hidden=false;history.pushState('p','')}else history.back();return}
+if(a=='out'){stack=[]}
+if(a=='forget'){if(confirm('سيتم مسح كل بياناتك. متأكد؟'))db.then(d=>d.transaction('m','readwrite').objectStore('m').clear()).catch(()=>{}).finally(()=>{localStorage.removeItem(KEY);setTimeout(()=>location.reload(),200)});return}
+c0(e)};
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
 </script>
 </body>
 </html>
