@@ -547,7 +547,7 @@ body.dh :is(#dock,#fab,#mfab,#qfab){transform:translateY(120px);opacity:0;visibi
 #kfab.show{opacity:1;visibility:visible;transform:none;transition-delay:.21s}
 #ai:not([hidden])~#kfab{display:none}
 #tm{z-index:8}.big{font-size:46px;font-weight:700;text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#tm input[type=range]{accent-color:var(--p);padding:0}#tm .qw>.tabs button{font-size:12px;padding:4px!important}#tm select{width:100%;margin-top:6px}
 #tm .qw button:not(.p,.ib){justify-content:center;text-align:center;min-height:46px;padding:8px}
 #tm .qw button.on,body.light #tm .qw button.on{background:var(--p);color:#05230f;font-weight:700}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#tm .days button{font-size:11px;padding:4px 0!important}
@@ -558,7 +558,11 @@ body.light #ring{background:#fffffff0;color:#111;border-color:#0001}
 #ring .hd{display:flex;align-items:center;gap:12px}#ring .bl{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#06B6D4,#14896f);color:#fff;animation:bell 1s infinite}
 @keyframes bell{10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-14deg)}50%{transform:none}}
 #ring .ac{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.dial{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:auto;display:grid;place-items:center;text-align:center}.dial svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none}
+#ring{max-width:370px;left:16px;right:16px;padding:11px 12px;border-radius:20px}
+#ring .bl{width:38px;height:38px;border-radius:12px}#ring b{font-size:15px}#ring .hd .m{font-size:12px}#ring .ac{margin-top:9px}#ring .ac button{min-height:38px;padding:6px;border-radius:12px;font-size:14px}
+#ring .cx,body.light #ring .cx{flex:none;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;background:#8884;color:inherit;transition:transform .25s ease-in-out}#ring .cx:active{transform:rotate(90deg) scale(.85)}
+#tm .qw .c,#tm .acc{border-radius:20px;box-shadow:0 8px 20px #0002}#tm .qw .acc>button:not(.ib){background:transparent;border:0;box-shadow:none;justify-content:space-between}
+.dial{border-radius:50%;background:radial-gradient(circle,#14896f30,transparent 70%);position:relative;width:min(240px,70vw);aspect-ratio:1;margin:auto;display:grid;place-items:center;text-align:center}.dial svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none}
 .dial .tk{stroke:#8886;stroke-width:5;stroke-dasharray:1 8.21}.dial .tr{stroke:#8883;stroke-width:9}.dial .pg{stroke:var(--p);stroke-width:9;stroke-linecap:round;stroke-dasharray:100;filter:drop-shadow(0 0 5px var(--p))}.dial .big{font-size:38px}
 .wheels{display:flex;justify-content:center;align-items:center;gap:10px;direction:ltr;font-size:30px;font-weight:700}
 .wh{height:150px;width:84px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;padding:50px 0;border-radius:18px;background:linear-gradient(transparent 33%,#14896f40 33% 66%,transparent 66%);-webkit-mask:linear-gradient(transparent,#000 35% 65%,transparent)}
@@ -581,11 +585,17 @@ const elapsed=()=>sw().acc+(sw().start?Date.now()-sw().start:0),remain=()=>tmr()
 const b=(t,a,c='')=>`<button class="${c}" data-t="${a}">${t}</button>`;
 const n7=new Date();let ah=n7.getHours(),am=n7.getMinutes(),an='';
 const dial='<div class="dial"><svg viewBox="0 0 200 200"><circle class="tk" cx="100" cy="100" r="88"/><circle class="tr" cx="100" cy="100" r="74"/><circle class="pg" cx="100" cy="100" r="74" pathLength="100"/></svg><div><div class="big" id="tv"></div><div class="m" id="td"></div></div></div>';
-const wheel=(k,n,v)=>`<div class="wh" data-w="${k}" data-v="${v}" aria-label="${k=='h'?'الساعة':'الدقيقة'}">${Array.from({length:n},(_,i)=>`<div>${p2(i)}</div>`).join('')}</div>`;
+const wheel=(k,n,v)=>`<div class="wh" data-w="${k}" data-v="${v}" aria-label="${k=='h'?'الساعة':'الدقيقة'}">${Array.from({length:n},(_,i)=>`<div><span>${p2(i)}</span></div>`).join('')}</div>`;
 const nextAt=a=>{const[h,m]=a.t.split(':');for(let i=0;i<8;i++){const x=new Date();x.setDate(x.getDate()+i);x.setHours(+h,+m,0,0);if(x>Date.now()&&(!a.days.length||a.days.includes(x.getDay())))return x-Date.now()}return Infinity};
+const TN=[['كلاسيك','square',[880,880,880],.22],['جرس','sine',[1047,784,1047,784],.3],['صباح هادئ','sine',[523,659,784,1047],.32],['رقمي','square',[1500,1500,1500,1500],.12],['تصاعدي','triangle',[440,554,659,880,1109],.18],['رياضي','sawtooth',[392,523,392,784],.2]];
+const opt=()=>S.ao||(S.ao={vol:.8,snooze:5,stop:60,vib:true,ed:{}}),ed=()=>{const i=S.tone||0;return{wave:TN[i][1],speed:1,pitch:1,...opt().ed[i]}};
+const tone=()=>{if(!ac)return;const[,,fr,st0]=TN[S.tone||0],e=ed(),st=st0/e.speed,peak=(e.wave=='sine'||e.wave=='triangle'?.6:.2)*opt().vol;fr.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*st;o.type=e.wave;o.frequency.value=f*e.pitch;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(peak,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+st*.95);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+st)})};
+const sel=(k,list)=>`<select data-o="${k}">${list.map(([v,t])=>`<option value="${v}" ${opt()[k]==v?'selected':''}>${t}</option>`).join('')}</select>`,rng=(k,t,v,min,max)=>`<label class="m">${t}<input type="range" data-o="${k}" min="${min}" max="${max}" step="0.1" value="${v}"></label>`;
+let tonesOpen=false;const ask=()=>{try{Notification.permission=='default'&&Notification.requestPermission()}catch(e){}};
 const V2={
+conf:()=>`<div class="c" style="display:grid;gap:10px"><b>أصوات المنبه</b><div class="g">${TN.map((x,i)=>b(x[0],'tone:'+i,i==(S.tone||0)?'on':'')).join('')}</div></div><div class="c" style="display:grid;gap:12px"><b>تعديل نغمة ${TN[S.tone||0][0]}</b>${rng('speed','السرعة',ed().speed,.5,2)}${rng('pitch','حدة الصوت',ed().pitch,.5,2)}<label class="m">نوع الصوت<select data-o="wave">${[['sine','ناعم'],['triangle','دافئ'],['square','رقمي'],['sawtooth','قوي']].map(([v,t])=>`<option value="${v}" ${ed().wave==v?'selected':''}>${t}</option>`).join('')}</select></label><div class="g">${b('تجربة','test','p')}${b('الأصل','def')}</div></div><div class="c" style="display:grid;gap:12px"><b>التنبيه</b>${rng('vol','مستوى الصوت',opt().vol,.1,1)}<label class="m">مدة الغفوة${sel('snooze',[[1,'دقيقة'],[5,'5 دقائق'],[10,'10 دقائق'],[15,'15 دقيقة']])}</label><label class="m">إيقاف الرنين تلقائيًا بعد${sel('stop',[[30,'30 ثانية'],[60,'دقيقة'],[180,'3 دقائق'],[600,'10 دقائق']])}</label>${b(opt().vib?'الاهتزاز: مفعل':'الاهتزاز: متوقف','vib',opt().vib?'on':'')}</div><p class="m">تعديل السرعة والحدة والصوت يعمل والتطبيق مفتوح. وهو مغلق يرن الهاتف بالنغمة الأصلية المختارة.</p>`,
 clock:()=>`${dial}${[['مكة المكرمة','Asia/Riyadh'],['القاهرة','Africa/Cairo'],['دبي','Asia/Dubai'],['لندن','Europe/London'],['نيويورك','America/New_York'],['طوكيو','Asia/Tokyo']].map(z=>row(z[0],'',`<b dir="ltr" data-z="${z[1]}"></b>`)).join('')}`,
-alarm:()=>`${dial}<div class="c" style="display:grid;gap:12px"><div class="wheels">${wheel('h',24,ah)}<span>:</span>${wheel('m',60,am)}</div><input id="an" placeholder="اسم المنبه" aria-label="اسم المنبه" value="${esc(an)}"><span class="m">التكرار (بدون اختيار = مرة واحدة)</span><div class="days">${DN.map((d,i)=>b(d,'day:'+i,days.includes(i)?'on':'')).join('')}</div>${b('أضف المنبه','add','p')}</div>${al().map((a,i)=>row(`<b class="n" dir="ltr" style="opacity:${a.on?1:.45}">${a.t}</b>`,esc(a.name||'منبه')+'، '+(a.days.length?a.days.map(d=>DN[d]).join(' '):'مرة واحدة'),`<div class="r">${b(a.on?'مفعل':'متوقف','tog:'+i,a.on?'on':'')}${b('حذف','del:'+i)}</div>`)).join('')||'<p class="m center">أضف أول منبه من الأعلى.</p>'}<p class="m">المنبه والمؤقت يرنّان والتطبيق مفتوح فقط، فلا تعتمد عليهما للاستيقاظ.</p>`,
+alarm:()=>`${dial}<div class="c" style="display:grid;gap:12px"><div class="wl"><span>الساعات</span><span>الدقايق</span></div><div class="wheels">${wheel('h',24,ah)}<span>:</span>${wheel('m',60,am)}</div><input id="an" placeholder="اسم المنبه" aria-label="اسم المنبه" value="${esc(an)}"><span class="m">التكرار (بدون اختيار = مرة واحدة)</span><div class="days">${DN.map((d,i)=>b(d,'day:'+i,days.includes(i)?'on':'')).join('')}</div>${b('أضف المنبه','add','p')}</div><section class="acc${tonesOpen?' o':''}"><button data-t="tones"><span>نغمة المنبه: ${TN[S.tone||0][0]}</span><i></i></button><div class="bd"><div><div class="in">${TN.map((x,i)=>b((i==(S.tone||0)?'✓ ':'♪ ')+x[0],'tone:'+i,i==(S.tone||0)?'on':'')).join('')}</div></div></div></section>${al().map((a,i)=>row(`<b class="n" dir="ltr" style="opacity:${a.on?1:.45}">${a.t}</b>`,esc(a.name||'منبه')+'، '+(a.days.length?a.days.map(d=>DN[d]).join(' '):'مرة واحدة'),`<div class="r">${b(a.on?'مفعل':'متوقف','tog:'+i,a.on?'on':'')}${b('حذف','del:'+i)}</div>`)).join('')||'<p class="m center">أضف أول منبه من الأعلى.</p>'}<p class="m">المنبه والمؤقت يرنّان والتطبيق مفتوح فقط، فلا تعتمد عليهما للاستيقاظ.</p>`,
 stop:()=>`${dial}<div class="g">${b(sw().start?'إيقاف':'ابدأ','sw','p')}${b(sw().start?'لفة':'تصفير',sw().start?'lap':'swr')}</div>${sw().laps.map((l,i)=>row('لفة '+(sw().laps.length-i),'',`<b dir="ltr">${fmt(l,1)}</b>`)).join('')}`,
 timer:()=>`${dial}<div class="tabs">${[[30,'30 ث'],[60,'1 د'],[90,'90 ث'],[180,'3 د']].map(x=>b(x[1],'set:'+x[0])).join('')}</div><div class="c g"><input id="tmi" type="number" min="0" placeholder="دقائق" aria-label="دقائق"><input id="tse" type="number" min="0" max="59" placeholder="ثوانٍ" aria-label="ثوانٍ">${b('ضبط','custom','w')}</div><div class="g">${b(tmr().end?'إيقاف مؤقت':'ابدأ','run','p')}${b('إعادة','tr')}</div>`};
 function tick(){if(!el)return;const t=el.querySelector('#tv'),d=el.querySelector('#td'),n=new Date();if(!t)return;let f,v,sub='';
@@ -594,11 +604,11 @@ else if(view=='alarm'){const x=Math.min(...al().filter(a=>a.on).map(nextAt)),has
 else if(view=='stop'){v=fmt(elapsed(),1);f=(elapsed()%6e4)/6e4}
 else{v=fmt(remain()+999);f=Math.min(1,Math.max(0,remain()/tmr().dur))}
 t.textContent=v;d.textContent=sub;el.querySelector('.pg').style.strokeDashoffset=100*(1-f)}
-function draw(){const y=el.scrollTop;el.innerHTML=`<div class="qw"><div class="r">${b('✕','close','ib')}<b>الساعة</b><span style="width:44px"></span></div><div class="tabs">${[['clock','الساعة'],['alarm','المنبه'],['stop','الإيقاف'],['timer','المؤقت']].map(v=>b(v[1],'view:'+v[0],view==v[0]?'on':'')).join('')}</div>${V2[view]()}</div>`;el.scrollTop=y;el.querySelectorAll('.wh').forEach(w=>{w.scrollTop=w.dataset.v*50;w.onscroll=()=>{const v=Math.round(w.scrollTop/50);w.dataset.w=='h'?ah=v:am=v}});const i=el.querySelector('#an');if(i)i.oninput=()=>an=i.value;tick()}
+function draw(){const y=el.scrollTop;el.innerHTML=`<div class="qw"><div class="r">${b('✕','close','ib')}<b>${view=='conf'?'إعدادات المنبه':'الساعة'}</b><button class="ib${view=='conf'?' on':''}" data-t="view:conf" aria-label="إعدادات المنبه"><svg class="ic" viewBox="0 0 24 24" style="width:24px;height:24px"><circle cx="12" cy="12" r="3"/><path d="M19.2 10.1L21.9 10.4L21.9 13.6L19.2 13.9L18.5 15.8L20.1 17.9L17.9 20.1L15.8 18.5L13.9 19.2L13.6 21.9L10.4 21.9L10.1 19.2L8.3 18.5L6.1 20.1L3.9 17.9L5.5 15.8L4.8 13.9L2.1 13.6L2.1 10.4L4.8 10.1L5.5 8.2L3.9 6.1L6.1 3.9L8.2 5.5L10.1 4.8L10.4 2.1L13.6 2.1L13.9 4.8L15.8 5.5L17.9 3.9L20.1 6.1L18.5 8.2z"/></svg></button></div><div class="tabs">${[['clock','الساعة'],['alarm','المنبه'],['stop','الإيقاف'],['timer','المؤقت']].map(v=>b(v[1],'view:'+v[0],view==v[0]?'on':'')).join('')}</div>${V2[view]()}</div>`;el.scrollTop=y;el.querySelectorAll('[data-o]').forEach(x=>x.onchange=()=>{const k=x.dataset.o;audio();if(k=='speed'||k=='pitch'||k=='wave'){const i=S.tone||0;opt().ed[i]={...opt().ed[i],[k]:k=='wave'?x.value:+x.value};tone()}else{opt()[k]=+x.value;if(k=='vol')tone()}save()});el.querySelectorAll('.wh').forEach(w=>{w.scrollTop=w.dataset.v*50;const fx=()=>[...w.children].forEach((c,n)=>{const d=Math.max(-2,Math.min(2,n-w.scrollTop/50)),a=Math.abs(d),t=c.firstChild;t.style.transform=`perspective(220px) rotateX(${-d*38}deg) scale(${1.18-a*.22})`;t.style.opacity=1-a*.36;t.style.color=a<.5?'var(--p)':''});let raf;fx();w.onscroll=()=>{const v=Math.round(w.scrollTop/50);w.dataset.w=='h'?ah=v:am=v;cancelAnimationFrame(raf);raf=requestAnimationFrame(fx)}});const i=el.querySelector('#an');if(i)i.oninput=()=>an=i.value;tick()}
 function audio(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}
-function ring(name){if(document.querySelector('#ring:not(.out)'))return;const d=document.createElement('div');d.id='ring';d.setAttribute('role','alertdialog');d.innerHTML=`<div class="hd"><span class="bl">⏰</span><div style="flex:1"><b>${esc(name)}</b><div class="m">الساعة ${new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}، اسحب لأعلى للإيقاف</div></div></div><div class="ac"><button>غفوة 5 دقائق</button><button class="p">إيقاف</button></div>`;document.body.append(d);
-const play=()=>{navigator.vibrate&&navigator.vibrate([300,150,300]);if(!ac)return;[0,.25,.5].forEach(x=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start(ac.currentTime+x);o.stop(ac.currentTime+x+.15)})};play();clearInterval(beep);beep=setInterval(play,1200);
-const [later,off]=d.querySelectorAll('button');const end=()=>{clearInterval(beep);d.style.animation='';d.classList.add('out');setTimeout(()=>d.remove(),360)};off.onclick=end;later.onclick=()=>{S.snooze={at:Date.now()+3e5,name};save();end()};
+function ring(name){if(document.querySelector('#ring:not(.out)'))return;const d=document.createElement('div');d.id='ring';d.setAttribute('role','alertdialog');d.innerHTML=`<div class="hd"><span class="bl">⏰</span><div style="flex:1"><b>${esc(name)}</b><div class="m">الساعة ${new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}، اسحب لأعلى للإيقاف</div></div><button class="cx" aria-label="إغلاق">✕</button></div><div class="ac"><button>غفوة ${opt().snooze} د</button><button class="p">إيقاف</button></div>`;document.body.append(d);
+const play=()=>{opt().vib&&navigator.vibrate&&navigator.vibrate([300,150,300]);tone()};play();clearInterval(beep);beep=setInterval(play,Math.max(2000,TN[S.tone||0][2].length*TN[S.tone||0][3]/ed().speed*1000+500));const auto=setTimeout(()=>d.querySelector('.cx').click(),opt().stop*1000);let nt;try{if(document.hidden&&Notification.permission=='granted'){nt=new Notification(name,{body:'المنبه يرن الآن',tag:'alarm',requireInteraction:true});nt.onclick=()=>{focus();nt.close()}}}catch(e){}
+const [later,off]=d.querySelectorAll('.ac button');const end=()=>{clearTimeout(auto);nt&&nt.close();clearInterval(beep);d.style.animation='';d.classList.add('out');setTimeout(()=>d.remove(),360)};off.onclick=end;d.querySelector('.cx').onclick=end;later.onclick=()=>{S.snooze={at:Date.now()+opt().snooze*6e4,name};save();end()};
 let y0,dy=0;d.addEventListener('touchstart',e=>{e.stopPropagation();y0=e.touches[0].clientY;dy=0},{passive:true});d.addEventListener('touchmove',e=>{e.stopPropagation();dy=Math.min(0,e.touches[0].clientY-y0);d.style.transform=`translateY(${dy}px)`},{passive:true});d.addEventListener('touchend',e=>{e.stopPropagation();if(dy<-40)end();else d.style.transform=''})}
 function check(){const now=Date.now(),n=new Date();let ch=false;
 al().forEach(a=>{const[h,m]=a.t.split(':'),x=new Date();x.setHours(+h,+m,0,0);if(a.on&&x>prev&&x<=now&&(!a.days.length||a.days.includes(n.getDay()))){ring(a.name||'المنبه');if(!a.days.length){a.on=false;ch=true}}});
@@ -607,6 +617,8 @@ if(tmr().end&&tmr().end<=now){tmr().end=tmr().left=0;ch=true;ring('انتهى ا
 prev=now;if(ch){save();if(el)draw()}}
 function act(a,v){const s=sw(),t=tmr();audio();
 if(a=='close')return history.back();
+if(a=='tones'){tonesOpen=!tonesOpen;el.querySelector('.acc').classList.toggle('o',tonesOpen);return}
+if(a=='tone'){S.tone=+v;tone()}if(a=='test'){tone();return}if(a=='def')delete opt().ed[S.tone||0];if(a=='vib')opt().vib=!opt().vib;if(a=='add'||a=='run')ask();
 if(a=='view')view=v;
 if(a=='day'){v=+v;days=days.includes(v)?days.filter(d=>d!=v):[...days,v]}
 if(a=='add'){al().push({t:p2(ah)+':'+p2(am),name:an,days,on:true});days=[];an=''}
@@ -629,7 +641,7 @@ document.body.append(el);document.body.style.overflow='hidden';history.pushState
 addEventListener('popstate',e=>{if(el){shut();e.stopImmediatePropagation()}},true);
 document.addEventListener('pointerdown',()=>{if(ac||al().some(a=>a.on)||tmr().end)audio()},{passive:true});
 const r=render;render=f=>{r(f);k.hidden=locked();if(locked())shut()};
-setInterval(check,500);setInterval(()=>{if(el&&!document.hidden)tick()},100);
+setInterval(check,500);try{new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),1000)']))).onmessage=check}catch(e){}setInterval(()=>{if(el&&!document.hidden)tick()},100);
 let ly=scrollY;addEventListener('scroll',()=>{const y=Math.max(0,scrollY),d=y-ly;if(Math.abs(d)<8)return;const end=innerHeight+y>=document.documentElement.scrollHeight-4;
 document.body.classList.toggle('dh',d>0&&y>40&&!end&&$('#ai').hidden);if(d>0)nv.classList.remove('open');ly=y},{passive:true});
 })();
@@ -644,5 +656,30 @@ wrap.append(inner);bd.append(wrap);box.append(head,bd);h.replaceWith(box);
 head.onclick=()=>{const o=!box.classList.contains('o');app.querySelectorAll('.acc').forEach(x=>{x.classList.remove('o');x.firstChild.setAttribute('aria-expanded',false)});box.classList.toggle('o',o);head.setAttribute('aria-expanded',o);open=o?key:null}})};
 if(tab=='settings')render()})();
 </script>
+<script>
+(()=>{
+const LN=window.Capacitor&&Capacitor.isNativePlatform()&&Capacitor.Plugins.LocalNotifications;if(!LN)return;
+let sig='',busy=false;
+const setup=async()=>{await LN.requestPermissions();for(let i=0;i<6;i++)await LN.createChannel({id:'alarm'+i,name:'منبه '+(i+1),importance:5,visibility:1,vibration:true,sound:'tone'+i+'.wav'});
+await LN.registerActionTypes({types:[{id:'ALARM',actions:[{id:'snooze',title:'غفوة',foreground:true},{id:'stop',title:'إيقاف',foreground:true,destructive:true}]}]});
+LN.addListener('localNotificationActionPerformed',e=>{if(e.actionId=='snooze'){S.snooze={at:Date.now()+((S.ao&&S.ao.snooze)||5)*6e4,name:e.notification.title};save()}else document.querySelector('#ring .cx')?.click()})};
+async function sync(){if(busy)return;const now=Date.now(),list=S.alarms||[];
+list.forEach(a=>{if(a.days.length||!a.on){delete a.at;return}const[h,m]=a.t.split(':'),x=new Date();x.setHours(+h,+m,0,0);if(x<=now)x.setDate(x.getDate()+1);if(!a.at)a.at=+x;if(a.at<now-2000){a.on=false;delete a.at;save()}});
+const next=JSON.stringify([list,S.snooze,S.tmr&&S.tmr.end,S.tone,new Date().toDateString()]);if(next==sig)return;busy=true;
+const out=[],add=(at,title)=>at>now&&out.push({id:out.length+1,title,body:'المنبه يرن الآن',channelId:'alarm'+(S.tone||0),actionTypeId:'ALARM',schedule:{at:new Date(at),allowWhileIdle:true}});
+list.filter(a=>a.on).forEach(a=>{const name=a.name||'منبه';if(!a.days.length)return add(a.at,name);const[h,m]=a.t.split(':');for(let d=0;d<15;d++){const x=new Date();x.setDate(x.getDate()+d);x.setHours(+h,+m,0,0);if(a.days.includes(x.getDay()))add(+x,name)}});
+if(S.snooze)add(S.snooze.at,S.snooze.name);if(S.tmr&&S.tmr.end)add(S.tmr.end,'انتهى المؤقت');
+try{const p=await LN.getPending();if(p.notifications.length)await LN.cancel(p);if(out.length)await LN.schedule({notifications:out});sig=next}catch(e){console.error(e)}busy=false}
+setup().catch(console.error).finally(()=>{sync();setInterval(sync,1000)});
+})();
+</script>
+<style>
+#tm .wheels{position:relative;isolation:isolate;font-size:32px}
+#tm .wheels::before{content:'';position:absolute;z-index:-1;top:47px;height:56px;width:min(240px,100%);left:50%;transform:translateX(-50%);border-radius:18px;background:linear-gradient(160deg,#ffffff38,#ffffff0a 45%,#14896f33);border:1px solid #ffffff55;backdrop-filter:blur(12px);box-shadow:inset 0 1px 1px #fff9,inset 0 -6px 14px #14896f26,0 10px 22px #0003}
+body.light #tm .wheels::before{background:linear-gradient(160deg,#fff,#ffffff66 45%,#14896f30);border-color:#14896f40}
+#tm .wh{background:none;-webkit-mask:none;mask:none}.wh span{display:block;will-change:transform;text-shadow:0 2px 6px #0003}
+.dial{width:min(270px,78vw)}.dial .tk{r:94px;stroke-dasharray:1 8.84;stroke-width:4}.dial .tr,.dial .pg{r:84px;stroke-width:7}.dial .big{font-size:min(32px,8.5vw);line-height:1.3}.dial .m{max-width:160px;margin:auto;font-size:13px}
+</style>
+<style>.wl{display:flex;direction:ltr;justify-content:center;gap:30px;margin-bottom:-8px}.wl span{width:84px;text-align:center;font-size:14px;font-weight:700;opacity:.7}#tm button.ib.on{color:var(--p)}</style>
 </body>
 </html>
