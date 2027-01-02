@@ -399,8 +399,12 @@ html{overscroll-behavior-y:contain}body{overscroll-behavior-y:auto}
 .chips{scroll-snap-type:x proximity}.chips button{scroll-snap-align:start}
 button,.btn,summary{touch-action:manipulation}
 @media(hover:hover){button:hover,.btn:hover,summary:hover{filter:brightness(1.12)}}
-.rp{position:fixed;overflow:hidden;pointer-events:none;z-index:30}
-.rp i{position:absolute;border-radius:50%;background:currentColor;opacity:.22;animation:rp .5s ease-out forwards}
+.rp{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;margin:0!important}
+#app.st{padding-bottom:calc(96px + env(safe-area-inset-bottom));gap:8px}
+#app.st .acc{margin:0;flex:none}
+.acc .bd{transition:grid-template-rows .4s cubic-bezier(.4,0,.2,1),opacity .25s ease,visibility .4s}
+.acc.o .bd{transition:grid-template-rows .4s cubic-bezier(.4,0,.2,1),opacity .35s .08s ease,visibility 0s}
+.rp i{position:absolute;border-radius:50%;background:currentColor;opacity:.22;animation:rp .35s ease-out forwards}
 @keyframes rp{from{transform:scale(0)}to{transform:scale(1);opacity:0}}
 .ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h2 .ic{color:var(--p);margin-inline-end:6px}
@@ -530,7 +534,8 @@ if(tab=='home')app.insertAdjacentHTML('beforeend',`<section class="gc">${I('cup'
 app.querySelectorAll('h2').forEach(h=>{const n=HI[h.textContent];if(n)h.insertAdjacentHTML('afterbegin',I(n))});
 app.querySelectorAll('.c.r>:last-child').forEach(x=>{if(x.textContent=='🏅')x.innerHTML=I('cup');if(x.textContent=='🔒')x.innerHTML=I('lock')});};
 $('#mfab').innerHTML=I('menu');$('#ai [data-a=ai]').innerHTML=I('x');
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.btn');if(!b)return;const R=b.getBoundingClientRect(),s=Math.hypot(R.width,R.height)*2,w=document.createElement('div');w.className='rp';w.style.cssText=`left:${R.left}px;top:${R.top}px;width:${R.width}px;height:${R.height}px;border-radius:${getComputedStyle(b).borderRadius};color:${getComputedStyle(b).color}`;w.innerHTML=`<i style="width:${s}px;height:${s}px;left:${e.clientX-R.left-s/2}px;top:${e.clientY-R.top-s/2}px"></i>`;document.body.append(w);setTimeout(()=>w.remove(),500)},{passive:true});
+document.addEventListener('click',e=>{const b=e.target.closest('button,.btn');if(!b)return;const R=b.getBoundingClientRect(),st=getComputedStyle(b),z=Math.hypot(R.width,R.height)*2;
+if(st.position=='static')b.style.position='relative';b.style.overflow='hidden';const w=document.createElement('span');w.className='rp';const x=(e.clientX||R.left+R.width/2)-R.left,y=(e.clientY||R.top+R.height/2)-R.top;w.innerHTML=`<i style="width:${z}px;height:${z}px;left:${x-z/2}px;top:${y-z/2}px"></i>`;b.append(w);setTimeout(()=>w.remove(),350)},true);
 })();
 </script>
 <style>
@@ -546,7 +551,24 @@ body.dh :is(#dock,#fab,#mfab,#qfab){transform:translateY(120px);opacity:0;visibi
 #tm .qw button:not(.p,.ib){justify-content:center;text-align:center;min-height:46px;padding:8px}
 #tm .qw button.on,body.light #tm .qw button.on{background:var(--p);color:#05230f;font-weight:700}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#tm .days button{font-size:11px;padding:4px 0!important}
-#ring{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;background:#0D0D0Df2;color:#fff}
+#ring{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;max-width:440px;margin:auto;z-index:40;padding:14px;border-radius:24px;background:#1c1c1ee8;backdrop-filter:blur(16px);border:1px solid #fff2;box-shadow:0 16px 40px #0008;color:#fff;touch-action:none;animation:rin .45s cubic-bezier(.2,.9,.3,1.15);transition:transform .25s ease-in-out}
+body.light #ring{background:#fffffff0;color:#111;border-color:#0001}
+#ring.out{animation:rout .35s ease-in-out forwards;pointer-events:none}
+@keyframes rin{from{transform:translateY(-130%);opacity:0}}@keyframes rout{to{transform:translateY(-130%);opacity:0}}
+#ring .hd{display:flex;align-items:center;gap:12px}#ring .bl{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#06B6D4,#14896f);color:#fff;animation:bell 1s infinite}
+@keyframes bell{10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-14deg)}50%{transform:none}}
+#ring .ac{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.dial{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:auto;display:grid;place-items:center;text-align:center}.dial svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none}
+.dial .tk{stroke:#8886;stroke-width:5;stroke-dasharray:1 8.21}.dial .tr{stroke:#8883;stroke-width:9}.dial .pg{stroke:var(--p);stroke-width:9;stroke-linecap:round;stroke-dasharray:100;filter:drop-shadow(0 0 5px var(--p))}.dial .big{font-size:38px}
+.wheels{display:flex;justify-content:center;align-items:center;gap:10px;direction:ltr;font-size:30px;font-weight:700}
+.wh{height:150px;width:84px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;padding:50px 0;border-radius:18px;background:linear-gradient(transparent 33%,#14896f40 33% 66%,transparent 66%);-webkit-mask:linear-gradient(transparent,#000 35% 65%,transparent)}
+.wh div{height:50px;line-height:50px;text-align:center;scroll-snap-align:center}
+.acc{position:relative;border-radius:20px;border:1px solid #8883;background:#8881;overflow:hidden;margin:8px 0}
+.acc>button,body.light .acc>button{width:100%;display:flex;justify-content:space-between;align-items:center;background:transparent;min-height:58px;font-size:17px;font-weight:700;color:inherit}
+.acc>button i{width:9px;height:9px;border:solid var(--p);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .35s ease-in-out}
+.acc .bd{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .35s ease-in-out,opacity .35s ease-in-out,visibility .35s}
+.acc .bd>div{overflow:hidden;min-height:0}.acc .in{padding:4px 10px 12px;display:flex;flex-direction:column;gap:10px}
+.acc.o .bd{grid-template-rows:1fr;visibility:visible;opacity:1}.acc.o>button i{transform:rotate(225deg)}
 .lg svg{display:block;margin:0 auto 6px}
 </style>
 <script>
@@ -557,19 +579,27 @@ let el,view='clock',days=[],ac,beep,prev=Date.now();
 const sw=()=>S.sw||(S.sw={start:0,acc:0,laps:[]}),tmr=()=>S.tmr||(S.tmr={end:0,left:0,dur:60000}),al=()=>S.alarms||(S.alarms=[]);
 const elapsed=()=>sw().acc+(sw().start?Date.now()-sw().start:0),remain=()=>tmr().end?tmr().end-Date.now():tmr().left||tmr().dur;
 const b=(t,a,c='')=>`<button class="${c}" data-t="${a}">${t}</button>`;
+const n7=new Date();let ah=n7.getHours(),am=n7.getMinutes(),an='';
+const dial='<div class="dial"><svg viewBox="0 0 200 200"><circle class="tk" cx="100" cy="100" r="88"/><circle class="tr" cx="100" cy="100" r="74"/><circle class="pg" cx="100" cy="100" r="74" pathLength="100"/></svg><div><div class="big" id="tv"></div><div class="m" id="td"></div></div></div>';
+const wheel=(k,n,v)=>`<div class="wh" data-w="${k}" data-v="${v}" aria-label="${k=='h'?'الساعة':'الدقيقة'}">${Array.from({length:n},(_,i)=>`<div>${p2(i)}</div>`).join('')}</div>`;
+const nextAt=a=>{const[h,m]=a.t.split(':');for(let i=0;i<8;i++){const x=new Date();x.setDate(x.getDate()+i);x.setHours(+h,+m,0,0);if(x>Date.now()&&(!a.days.length||a.days.includes(x.getDay())))return x-Date.now()}return Infinity};
 const V2={
-clock:()=>`<div class="c"><div class="big" id="tv"></div><div class="center m" id="td"></div></div>${[['مكة المكرمة','Asia/Riyadh'],['القاهرة','Africa/Cairo'],['دبي','Asia/Dubai'],['لندن','Europe/London'],['نيويورك','America/New_York'],['طوكيو','Asia/Tokyo']].map(z=>row(z[0],'',`<b dir="ltr" data-z="${z[1]}"></b>`)).join('')}`,
-alarm:()=>`<div class="c" style="display:grid;gap:10px"><input id="at" type="time" value="07:00" aria-label="وقت المنبه"><input id="an" placeholder="اسم المنبه" aria-label="اسم المنبه"><span class="m">التكرار (بدون اختيار = مرة واحدة)</span><div class="days">${DN.map((d,i)=>b(d,'day:'+i,days.includes(i)?'on':'')).join('')}</div>${b('أضف المنبه','add','p')}</div>${al().map((a,i)=>row(`<b class="n" dir="ltr">${a.t}</b>`,esc(a.name||'منبه')+'، '+(a.days.length?a.days.map(d=>DN[d]).join(' '):'مرة واحدة'),`<div class="r">${b(a.on?'مفعل':'متوقف','tog:'+i,a.on?'on':'')}${b('حذف','del:'+i)}</div>`)).join('')||'<p class="m center">أضف أول منبه من الأعلى.</p>'}<p class="m">المنبه والمؤقت يرنّان والتطبيق مفتوح فقط، فلا تعتمد عليهما للاستيقاظ.</p>`,
-stop:()=>`<div class="c big" id="tv"></div><div class="g">${b(sw().start?'إيقاف':'ابدأ','sw','p')}${b(sw().start?'لفة':'تصفير',sw().start?'lap':'swr')}</div>${sw().laps.map((l,i)=>row('لفة '+(sw().laps.length-i),'',`<b dir="ltr">${fmt(l,1)}</b>`)).join('')}`,
-timer:()=>`<div class="c big" id="tv"></div><div class="tabs">${[[30,'30 ث'],[60,'1 د'],[90,'90 ث'],[180,'3 د']].map(x=>b(x[1],'set:'+x[0])).join('')}</div><div class="c g"><input id="tmi" type="number" min="0" placeholder="دقائق" aria-label="دقائق"><input id="tse" type="number" min="0" max="59" placeholder="ثوانٍ" aria-label="ثوانٍ">${b('ضبط','custom','w')}</div><div class="g">${b(tmr().end?'إيقاف مؤقت':'ابدأ','run','p')}${b('إعادة','tr')}</div>`};
-function tick(){if(!el)return;const t=el.querySelector('#tv'),n=new Date();if(!t)return;
-if(view=='clock'){t.textContent=n.toLocaleTimeString('en-GB');el.querySelector('#td').textContent=n.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});el.querySelectorAll('[data-z]').forEach(x=>x.textContent=n.toLocaleTimeString('en-GB',{timeZone:x.dataset.z,hour:'2-digit',minute:'2-digit'}))}
-else t.textContent=view=='stop'?fmt(elapsed(),1):fmt(remain()+999)}
-function draw(){const y=el.scrollTop;el.innerHTML=`<div class="qw"><div class="r">${b('✕','close','ib')}<b>الساعة</b><span style="width:44px"></span></div><div class="tabs">${[['clock','الساعة'],['alarm','المنبه'],['stop','الإيقاف'],['timer','المؤقت']].map(v=>b(v[1],'view:'+v[0],view==v[0]?'on':'')).join('')}</div>${V2[view]()}</div>`;el.scrollTop=y;tick()}
+clock:()=>`${dial}${[['مكة المكرمة','Asia/Riyadh'],['القاهرة','Africa/Cairo'],['دبي','Asia/Dubai'],['لندن','Europe/London'],['نيويورك','America/New_York'],['طوكيو','Asia/Tokyo']].map(z=>row(z[0],'',`<b dir="ltr" data-z="${z[1]}"></b>`)).join('')}`,
+alarm:()=>`${dial}<div class="c" style="display:grid;gap:12px"><div class="wheels">${wheel('h',24,ah)}<span>:</span>${wheel('m',60,am)}</div><input id="an" placeholder="اسم المنبه" aria-label="اسم المنبه" value="${esc(an)}"><span class="m">التكرار (بدون اختيار = مرة واحدة)</span><div class="days">${DN.map((d,i)=>b(d,'day:'+i,days.includes(i)?'on':'')).join('')}</div>${b('أضف المنبه','add','p')}</div>${al().map((a,i)=>row(`<b class="n" dir="ltr" style="opacity:${a.on?1:.45}">${a.t}</b>`,esc(a.name||'منبه')+'، '+(a.days.length?a.days.map(d=>DN[d]).join(' '):'مرة واحدة'),`<div class="r">${b(a.on?'مفعل':'متوقف','tog:'+i,a.on?'on':'')}${b('حذف','del:'+i)}</div>`)).join('')||'<p class="m center">أضف أول منبه من الأعلى.</p>'}<p class="m">المنبه والمؤقت يرنّان والتطبيق مفتوح فقط، فلا تعتمد عليهما للاستيقاظ.</p>`,
+stop:()=>`${dial}<div class="g">${b(sw().start?'إيقاف':'ابدأ','sw','p')}${b(sw().start?'لفة':'تصفير',sw().start?'lap':'swr')}</div>${sw().laps.map((l,i)=>row('لفة '+(sw().laps.length-i),'',`<b dir="ltr">${fmt(l,1)}</b>`)).join('')}`,
+timer:()=>`${dial}<div class="tabs">${[[30,'30 ث'],[60,'1 د'],[90,'90 ث'],[180,'3 د']].map(x=>b(x[1],'set:'+x[0])).join('')}</div><div class="c g"><input id="tmi" type="number" min="0" placeholder="دقائق" aria-label="دقائق"><input id="tse" type="number" min="0" max="59" placeholder="ثوانٍ" aria-label="ثوانٍ">${b('ضبط','custom','w')}</div><div class="g">${b(tmr().end?'إيقاف مؤقت':'ابدأ','run','p')}${b('إعادة','tr')}</div>`};
+function tick(){if(!el)return;const t=el.querySelector('#tv'),d=el.querySelector('#td'),n=new Date();if(!t)return;let f,v,sub='';
+if(view=='clock'){v=n.toLocaleTimeString('en-GB');f=(n.getSeconds()+n.getMilliseconds()/1000)/60;sub=n.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});el.querySelectorAll('[data-z]').forEach(x=>x.textContent=n.toLocaleTimeString('en-GB',{timeZone:x.dataset.z,hour:'2-digit',minute:'2-digit'}))}
+else if(view=='alarm'){const x=Math.min(...al().filter(a=>a.on).map(nextAt)),has=isFinite(x),m=Math.ceil(x/6e4);v=has?p2(m/60|0)+':'+p2(m%60):'--:--';f=has?Math.max(0,1-x/864e5):0;sub=has?'متبقي على المنبه (س:د)':'لا يوجد منبه مفعل'}
+else if(view=='stop'){v=fmt(elapsed(),1);f=(elapsed()%6e4)/6e4}
+else{v=fmt(remain()+999);f=Math.min(1,Math.max(0,remain()/tmr().dur))}
+t.textContent=v;d.textContent=sub;el.querySelector('.pg').style.strokeDashoffset=100*(1-f)}
+function draw(){const y=el.scrollTop;el.innerHTML=`<div class="qw"><div class="r">${b('✕','close','ib')}<b>الساعة</b><span style="width:44px"></span></div><div class="tabs">${[['clock','الساعة'],['alarm','المنبه'],['stop','الإيقاف'],['timer','المؤقت']].map(v=>b(v[1],'view:'+v[0],view==v[0]?'on':'')).join('')}</div>${V2[view]()}</div>`;el.scrollTop=y;el.querySelectorAll('.wh').forEach(w=>{w.scrollTop=w.dataset.v*50;w.onscroll=()=>{const v=Math.round(w.scrollTop/50);w.dataset.w=='h'?ah=v:am=v}});const i=el.querySelector('#an');if(i)i.oninput=()=>an=i.value;tick()}
 function audio(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}
-function ring(name){if($('#ring'))return;const d=document.createElement('div');d.id='ring';d.setAttribute('role','alertdialog');d.innerHTML=`<h1>${esc(name)}</h1><button class="p">إيقاف</button><button>غفوة 5 دقائق</button>`;document.body.append(d);
-const play=()=>{navigator.vibrate&&navigator.vibrate([300,150,300]);if(!ac)return;[0,.25,.5].forEach(x=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start(ac.currentTime+x);o.stop(ac.currentTime+x+.15)})};play();beep=setInterval(play,1200);
-const [off,later]=d.querySelectorAll('button');const end=()=>{clearInterval(beep);d.remove()};off.onclick=end;later.onclick=()=>{S.snooze={at:Date.now()+3e5,name};save();end()}}
+function ring(name){if(document.querySelector('#ring:not(.out)'))return;const d=document.createElement('div');d.id='ring';d.setAttribute('role','alertdialog');d.innerHTML=`<div class="hd"><span class="bl">⏰</span><div style="flex:1"><b>${esc(name)}</b><div class="m">الساعة ${new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}، اسحب لأعلى للإيقاف</div></div></div><div class="ac"><button>غفوة 5 دقائق</button><button class="p">إيقاف</button></div>`;document.body.append(d);
+const play=()=>{navigator.vibrate&&navigator.vibrate([300,150,300]);if(!ac)return;[0,.25,.5].forEach(x=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start(ac.currentTime+x);o.stop(ac.currentTime+x+.15)})};play();clearInterval(beep);beep=setInterval(play,1200);
+const [later,off]=d.querySelectorAll('button');const end=()=>{clearInterval(beep);d.style.animation='';d.classList.add('out');setTimeout(()=>d.remove(),360)};off.onclick=end;later.onclick=()=>{S.snooze={at:Date.now()+3e5,name};save();end()};
+let y0,dy=0;d.addEventListener('touchstart',e=>{e.stopPropagation();y0=e.touches[0].clientY;dy=0},{passive:true});d.addEventListener('touchmove',e=>{e.stopPropagation();dy=Math.min(0,e.touches[0].clientY-y0);d.style.transform=`translateY(${dy}px)`},{passive:true});d.addEventListener('touchend',e=>{e.stopPropagation();if(dy<-40)end();else d.style.transform=''})}
 function check(){const now=Date.now(),n=new Date();let ch=false;
 al().forEach(a=>{const[h,m]=a.t.split(':'),x=new Date();x.setHours(+h,+m,0,0);if(a.on&&x>prev&&x<=now&&(!a.days.length||a.days.includes(n.getDay()))){ring(a.name||'المنبه');if(!a.days.length){a.on=false;ch=true}}});
 if(S.snooze&&S.snooze.at<=now){ring(S.snooze.name);delete S.snooze;ch=true}
@@ -579,7 +609,7 @@ function act(a,v){const s=sw(),t=tmr();audio();
 if(a=='close')return history.back();
 if(a=='view')view=v;
 if(a=='day'){v=+v;days=days.includes(v)?days.filter(d=>d!=v):[...days,v]}
-if(a=='add'){const time=el.querySelector('#at').value;if(!time)return;al().push({t:time,name:el.querySelector('#an').value,days,on:true});days=[]}
+if(a=='add'){al().push({t:p2(ah)+':'+p2(am),name:an,days,on:true});days=[];an=''}
 if(a=='tog')al()[v].on=!al()[v].on;if(a=='del')al().splice(v,1);
 if(a=='sw'){if(s.start){s.acc=elapsed();s.start=0}else s.start=Date.now()}
 if(a=='lap')s.laps.unshift(elapsed());if(a=='swr')S.sw={start:0,acc:0,laps:[]};
@@ -603,6 +633,16 @@ setInterval(check,500);setInterval(()=>{if(el&&!document.hidden)tick()},100);
 let ly=scrollY;addEventListener('scroll',()=>{const y=Math.max(0,scrollY),d=y-ly;if(Math.abs(d)<8)return;const end=innerHeight+y>=document.documentElement.scrollHeight-4;
 document.body.classList.toggle('dh',d>0&&y>40&&!end&&$('#ai').hidden);if(d>0)nv.classList.remove('open');ly=y},{passive:true});
 })();
+</script>
+<script>
+(()=>{let open=null;const r=render;
+render=f=>{r(f);const app=$('#app');app.classList.toggle('st',!locked()&&tab=='settings');if(locked()||tab!='settings')return;
+[...app.querySelectorAll('h2')].filter(h=>h.parentNode==app).forEach(h=>{const key=h.textContent.trim(),box=document.createElement('section'),head=document.createElement('button'),bd=document.createElement('div'),wrap=document.createElement('div'),inner=document.createElement('div');
+box.className='acc'+(open==key?' o':'');head.type='button';head.innerHTML=`<span>${h.innerHTML}</span><i></i>`;head.setAttribute('aria-expanded',open==key);bd.className='bd';inner.className='in';
+while(h.nextSibling&&h.nextSibling.nodeName!='H2')inner.append(h.nextSibling);
+wrap.append(inner);bd.append(wrap);box.append(head,bd);h.replaceWith(box);
+head.onclick=()=>{const o=!box.classList.contains('o');app.querySelectorAll('.acc').forEach(x=>{x.classList.remove('o');x.firstChild.setAttribute('aria-expanded',false)});box.classList.toggle('o',o);head.setAttribute('aria-expanded',o);open=o?key:null}})};
+if(tab=='settings')render()})();
 </script>
 </body>
 </html>
